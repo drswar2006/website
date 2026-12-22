@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApexPrep — Competitive Exam Preparation | Notes, Mock Tests & Current Affairs</title>
+<meta name="description" content="ApexPrep helps aspirants crack UPSC, SSC, Banking, JEE, NEET and GATE with expert-verified notes, daily current affairs, 12,000+ practice questions and full-length mock tests.">
+<meta name="keywords" content="competitive exam preparation, UPSC notes, SSC CGL, IBPS PO, JEE Main, NEET UG, GATE, current affairs, mock tests">
+<meta name="author" content="ApexPrep Editorial Team">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/apexprep/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ApexPrep — Crack Every Competitive Exam">
+<meta property="og:description" content="Expert-verified notes, daily current affairs and full-length mock tests for UPSC, SSC, Banking, JEE, NEET & GATE.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/apexprep/">
+<meta property="og:image" content="img/og-image.svg">
+<meta property="og:site_name" content="ApexPrep">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ApexPrep",
+"url":"https://YOUR-USERNAME.github.io/apexprep/","logo":"img/favicon.svg",
+"description":"Online preparation platform for competitive examinations in India.",
+"sameAs":["https://www.facebook.com/","https://www.twitter.com/","https://www.youtube.com/"]}
+</script>
+
+<!-- ===== GOOGLE ADSENSE: paste your code here after approval =====
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="topbar"><div class="wrap"><span class="pulse"></span>
+<span><b>Free Mock Test Series 2026</b> is now live — 40+ full-length tests for UPSC, SSC &amp; Banking.</span></div></div>
+
+<!-- HEADER -->
+<header id="hdr"><div class="wrap"><nav class="nav">
+  <a href="index.html" class="logo">
+    <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#F2A93B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+    <span>Apex<em>Prep</em></span>
+  </a>
+  <ul class="menu" id="menu">
+    <li><a href="index.html" data-page="index.html" class="active">Home</a></li>
+    <li><a href="index.html#exams">Exams <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+      <ul class="dropdown">
+        <li><a href="index.html#exams"><i class="dot" style="background:#2F6BFF"></i>UPSC Civil Services</a></li>
+        <li><a href="index.html#exams"><i class="dot" style="background:#0FA968"></i>SSC CGL &amp; CHSL</a></li>
+        <li><a href="index.html#exams"><i class="dot" style="background:#F2A93B"></i>IBPS / SBI Banking</a></li>
+        <li><a href="index.html#exams"><i class="dot" style="background:#7C5CFF"></i>JEE Main &amp; Advanced</a></li>
+        <li><a href="index.html#exams"><i class="dot" style="background:#E5484D"></i>NEET UG</a></li>
+        <li><a href="index.html#exams"><i class="dot" style="background:#0891B2"></i>GATE / ESE</a></li>
+      </ul>
+    </li>
+    <li><a href="index.html#notes">Notes</a></li>
+    <li><a href="index.html#articles">Blog</a></li>
+    <li><a href="index.html#current">Current Affairs</a></li>
+    <li><a href="about.html" data-page="about.html">About</a></li>
+    <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="contact.html" class="btn btn-primary">Start Free</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</nav></div></header>
+
+<main>
+<!-- HERO -->
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div class="reveal">
+    <span class="eyebrow gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>India's Trusted Exam Preparation Hub</span>
+    <h1>Crack Every <span class="hl">Competitive Exam</span> With Structured Preparation</h1>
+    <p class="lead">Expert-verified notes, daily current affairs, 12,000+ practice questions and full-length mock tests — everything an aspirant needs, in one disciplined place.</p>
+    <form class="hero-search" data-demo onsubmit="return false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A98B0" stroke-width="2.2" stroke-linecap="round" style="margin-left:12px;flex:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search exams, subjects or topics…" aria-label="Search">
+      <button class="btn btn-blue" type="submit">Search</button>
+    </form>
+    <div class="hero-badges">
+      <span class="hb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Syllabus-aligned content</span>
+      <span class="hb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Updated for 2026</span>
+      <span class="hb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>100% free to read</span>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal">
+    <div class="panel panel-main">
+      <div class="pm-top"><div><h4>Your Preparation Score</h4><small>Weekly performance overview</small></div><div class="ring"><i>78%</i></div></div>
+      <div class="bar-row"><span>Quantitative</span><div class="bar"><i data-w="86%"></i></div><b>86%</b></div>
+      <div class="bar-row"><span>Reasoning</span><div class="bar"><i class="g" data-w="74%"></i></div><b>74%</b></div>
+      <div class="bar-row"><span>General Studies</span><div class="bar"><i class="gr" data-w="91%"></i></div><b>91%</b></div>
+      <div class="bar-row"><span>English</span><div class="bar"><i data-w="68%"></i></div><b>68%</b></div>
+      <div class="bar-row"><span>Current Affairs</span><div class="bar"><i class="g" data-w="82%"></i></div><b>82%</b></div>
+    </div>
+    <div class="panel panel-float pf1">
+      <div class="pf-ic" style="background:rgba(15,169,104,.13)"><svg viewBox="0 0 24 24" fill="none" stroke="#0FA968" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a7 7 0 100-14 7 7 0 000 14z"/><path d="M8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg></div>
+      <h5>1,240 Toppers</h5><p>Guided with our study plans since 2019</p>
+    </div>
+    <div class="panel panel-float pf2">
+      <div class="pf-ic" style="background:rgba(

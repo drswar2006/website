@@ -1,0 +1,191 @@
+/* ==========================================================
+   ApexPrep — Main JavaScript
+   ========================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 1. Sticky header shadow ---------- */
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => {
+    if (!hdr) return;
+    hdr.classList.toggle('scrolled', window.scrollY > 12);
+    const top = document.getElementById('toTop');
+    if (top) top.classList.toggle('show', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 2. Mobile menu ---------- */
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  if (burger && menu) {
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    // Mobile dropdown accordion
+    menu.querySelectorAll('li').forEach(li => {
+      const link = li.querySelector('a');
+      const dd = li.querySelector('.dropdown');
+      if (dd && link) {
+        link.addEventListener('click', e => {
+          if (window.innerWidth <= 860) {
+            e.preventDefault();
+            li.classList.toggle('exp');
+          }
+        });
+      }
+    });
+    // Close menu on link click (mobile)
+    menu.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 860 && !a.parentElement.querySelector('.dropdown')) {
+          menu.classList.remove('open');
+          burger.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      })
+    );
+  }
+
+  /* ---------- 3. Scroll reveal ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- 4. Animated counters ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  if (counters.length) {
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const dur = 1600, t0 = performance.now();
+        const tick = now => {
+          const p = Math.min((now - t0) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(target * eased).toLocaleString('en-IN') + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => cio.observe(c));
+  }
+
+  /* ---------- 5. Hero progress bars ---------- */
+  const bars = document.querySelectorAll('.bar i[data-w]');
+  if (bars.length) {
+    setTimeout(() => bars.forEach(b => b.style.width = b.dataset.w), 500);
+  }
+
+  /* ---------- 6. Article filter chips ---------- */
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  const posts = document.querySelectorAll('.post[data-cat]');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('on'));
+      chip.classList.add('on');
+      const f = chip.dataset.filter;
+      posts.forEach(p => {
+        const show = f === 'all' || p.dataset.cat === f;
+        p.classList.toggle('hide', !show);
+        if (show) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = 'fade .45s var(--ease)'; }
+      });
+    });
+  });
+
+  /* ---------- 7. Subject tabs ---------- */
+  const tabs = document.querySelectorAll('.tab[data-tab]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('on'));
+      tab.classList.add('on');
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('on', p.id === 'panel-' + tab.dataset.tab);
+      });
+    });
+  });
+
+  /* ---------- 8. Daily quiz ---------- */
+  const QUIZ = [
+    { q: 'Which Article of the Indian Constitution deals with the Right to Constitutional Remedies?',
+      o: ['Article 14', 'Article 19', 'Article 32', 'Article 21'], a: 2,
+      e: 'Article 32 — called the "heart and soul" of the Constitution by Dr. B.R. Ambedkar.' },
+    { q: 'The Reserve Bank of India was established in which year?',
+      o: ['1935', '1947', '1949', '1955'], a: 0,
+      e: 'RBI was established on 1 April 1935 under the RBI Act, 1934.' },
+    { q: 'Which of the following is NOT a Fundamental Duty under the Indian Constitution?',
+      o: ['To abide by the Constitution', 'To vote in elections', 'To protect the natural environment', 'To promote harmony'], a: 1,
+      e: 'Voting is a constitutional right, not a Fundamental Duty (Art. 51A).' },
+    { q: 'The "Blue Revolution" in India is associated with:',
+      o: ['Milk production', 'Fish production', 'Oilseeds', 'Wheat production'], a: 1,
+      e: 'Blue Revolution = fisheries & aquaculture development.' },
+    { q: 'If a number is divided by 7 and leaves remainder 3, what is the remainder when its square is divided by 7?',
+      o: ['1', '2', '3', '9'], a: 1,
+      e: '3² = 9, and 9 ÷ 7 leaves remainder 2.' }
+  ];
+  let qIndex = new Date().getDate() % QUIZ.length;
+  const quizBox = document.getElementById('quizBox');
+  if (quizBox) {
+    const item = QUIZ[qIndex];
+    document.getElementById('quizQ').textContent = item.q;
+    document.getElementById('quizNo').textContent = 'Question ' + (qIndex + 1) + ' of ' + QUIZ.length;
+    const optsWrap = document.getElementById('quizOpts');
+    const msg = document.getElementById('quizMsg');
+    const letters = ['A', 'B', 'C', 'D'];
+    item.o.forEach((txt, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt'; b.type = 'button';
+      b.innerHTML = '<k>' + letters[i] + '</k><span>' + txt + '</span>';
+      b.addEventListener('click', () => {
+        optsWrap.querySelectorAll('.opt').forEach(o => o.disabled = true);
+        if (i === item.a) {
+          b.classList.add('correct');
+          msg.innerHTML = '✅ <strong>Correct!</strong> ' + item.e;
+        } else {
+          b.classList.add('wrong');
+          optsWrap.children[item.a].classList.add('correct');
+          msg.innerHTML = '❌ <strong>Not quite.</strong> ' + item.e;
+        }
+        document.getElementById('quizNext').style.display = 'inline-flex';
+      });
+      optsWrap.appendChild(b);
+    });
+    const nextBtn = document.getElementById('quizNext');
+    if (nextBtn) nextBtn.addEventListener('click', () => location.reload());
+  }
+
+  /* ---------- 9. Forms (demo handler) ---------- */
+  document.querySelectorAll('form[data-demo]').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const ok = form.querySelector('.form-ok');
+      if (ok) ok.classList.add('show');
+      form.reset();
+      setTimeout(() => ok && ok.classList.remove('show'), 6000);
+    });
+  });
+
+  /* ---------- 10. Back to top ---------- */
+  const toTop = document.getElementById('toTop');
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------- 11. Footer year ---------- */
+  const yr = document.getElementById('year');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ---------- 12. Active nav highlight ---------- */
+  const path = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.menu a[data-page]').forEach(a => {
+    if (a.dataset.page === path) a.classList.add('active');
+  });
+})();
